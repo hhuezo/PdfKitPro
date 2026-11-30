@@ -48,8 +48,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.hhuezo.pdfconverter.R
 import com.hhuezo.pdfconverter.ui.theme.AndrosTheme
-import com.hhuezo.pdfconverter.ui.theme.BrandTint
-import com.hhuezo.pdfconverter.ui.theme.Primary
+import com.hhuezo.pdfconverter.ui.theme.BrandColors
 import com.hhuezo.pdfconverter.ui.theme.StudioBackground
 
 enum class QuickToolId {
@@ -273,13 +272,13 @@ private fun ToolsHintBanner() {
             modifier = Modifier
                 .size(32.dp)
                 .clip(CircleShape)
-                .background(BrandTint),
+                .background(BrandColors.brandTint),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
                 imageVector = Icons.Outlined.Bolt,
                 contentDescription = null,
-                tint = Primary,
+                tint = BrandColors.primary,
                 modifier = Modifier.size(16.dp),
             )
         }

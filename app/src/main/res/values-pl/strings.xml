@@ -154,6 +154,13 @@
     <string name="settings_language_title">Język</string>
     <string name="settings_language_subtitle">Wybierz język aplikacji. Hiszpański jest domyślny.</string>
     <string name="settings_language_default">Domyślny</string>
+    <string name="settings_accent_title">Kolor aplikacji</string>
+    <string name="settings_accent_subtitle">Wybierz główny kolor. Zielony jest domyślny.</string>
+    <string name="accent_green">Zielony</string>
+    <string name="accent_red">Czerwony</string>
+    <string name="accent_blue">Niebieski</string>
+    <string name="accent_teal">Turkusowy</string>
+    <string name="accent_amber">Bursztynowy</string>
     <string name="permissions_header_hint">Zanim zaczniesz</string>
     <string name="permissions_title">Uprawnienia aplikacji</string>
     <string name="permissions_subtitle">PdfKit Pro potrzebuje tych uprawnień, aby skanować dokumenty i zapisywać pliki na urządzeniu.</string>

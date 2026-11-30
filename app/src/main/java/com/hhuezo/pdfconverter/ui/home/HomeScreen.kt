@@ -43,11 +43,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.hhuezo.pdfconverter.R
 import com.hhuezo.pdfconverter.ui.theme.AndrosTheme
-import com.hhuezo.pdfconverter.ui.theme.PdfAccent
-import com.hhuezo.pdfconverter.ui.theme.Primary
+import com.hhuezo.pdfconverter.ui.theme.BrandColors
 import com.hhuezo.pdfconverter.ui.theme.StudioBackground
-import com.hhuezo.pdfconverter.ui.theme.StudioHeroEnd
-import com.hhuezo.pdfconverter.ui.theme.StudioHeroStart
 import com.hhuezo.pdfconverter.ui.theme.iosGlass
 
 data class RecentPdfFile(
@@ -86,19 +83,20 @@ fun HomeScreen(
 @Composable
 private fun OpenPdfHero(onClick: () -> Unit) {
     val shape = RoundedCornerShape(24.dp)
+    val primary = BrandColors.primary
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .shadow(
                 elevation = 16.dp,
                 shape = shape,
-                ambientColor = Primary.copy(alpha = 0.32f),
-                spotColor = Primary.copy(alpha = 0.28f),
+                ambientColor = primary.copy(alpha = 0.32f),
+                spotColor = primary.copy(alpha = 0.28f),
             )
             .clip(shape)
             .background(
                 Brush.linearGradient(
-                    colors = listOf(StudioHeroStart, StudioHeroEnd),
+                    colors = listOf(BrandColors.heroStart, BrandColors.heroEnd),
                     start = Offset(0f, 0f),
                     end = Offset(900f, 500f),
                 ),
@@ -187,7 +185,7 @@ private fun RecentFilesSection(
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
                     ),
-                    color = Primary,
+                    color = BrandColors.primary,
                 )
                 Spacer(modifier = Modifier.weight(1f))
                 Text(
@@ -200,7 +198,7 @@ private fun RecentFilesSection(
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold,
                     ),
-                    color = Primary,
+                    color = BrandColors.primary,
                 )
             }
         }
@@ -238,7 +236,7 @@ private fun EmptyRecentFiles() {
         Icon(
             imageVector = Icons.Filled.PictureAsPdf,
             contentDescription = null,
-            tint = PdfAccent.copy(alpha = 0.5f),
+            tint = BrandColors.pdfAccent.copy(alpha = 0.5f),
             modifier = Modifier.size(40.dp),
         )
         Spacer(modifier = Modifier.height(8.dp))
@@ -313,8 +311,8 @@ private fun PdfThumbnailBadge() {
             .width(44.dp)
             .height(54.dp)
             .clip(RoundedCornerShape(10.dp))
-            .background(Primary)
-            .border(1.dp, Primary.copy(alpha = 0.35f), RoundedCornerShape(10.dp)),
+            .background(BrandColors.primary)
+            .border(1.dp, BrandColors.primary.copy(alpha = 0.35f), RoundedCornerShape(10.dp)),
         contentAlignment = Alignment.Center,
     ) {
         Text(

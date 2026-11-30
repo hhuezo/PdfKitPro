@@ -80,8 +80,7 @@ import com.hhuezo.pdfconverter.ui.theme.StudioBackground
 import com.hhuezo.pdfconverter.ui.theme.androsTopAppBarColors
 import com.hhuezo.pdfconverter.ui.theme.iosGlass
 import com.hhuezo.pdfconverter.ui.theme.navigationBarInsetPadding
-import com.hhuezo.pdfconverter.ui.theme.PdfAccent
-import com.hhuezo.pdfconverter.ui.theme.PdfAccentContainer
+import com.hhuezo.pdfconverter.ui.theme.BrandColors
 import com.hhuezo.pdfconverter.util.PdfFileSaver
 import com.hhuezo.pdfconverter.util.formatFileSize
 import com.hhuezo.pdfconverter.util.queryPdfInfo
@@ -585,13 +584,13 @@ private fun MergeFileCard(
                 .width(48.dp)
                 .height(60.dp)
                 .clip(RoundedCornerShape(8.dp))
-                .background(PdfAccentContainer),
+                .background(BrandColors.pdfAccentContainer),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
                 imageVector = Icons.Filled.Description,
                 contentDescription = null,
-                tint = PdfAccent,
+                tint = BrandColors.pdfAccent,
             )
             Box(
                 modifier = Modifier

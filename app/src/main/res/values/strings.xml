@@ -165,6 +165,13 @@
     <string name="settings_language_title">Idioma</string>
     <string name="settings_language_subtitle">Elige el idioma de la aplicación. Español es el predeterminado.</string>
     <string name="settings_language_default">Predeterminado</string>
+    <string name="settings_accent_title">Color de la app</string>
+    <string name="settings_accent_subtitle">Elige el color principal. Verde es el predeterminado.</string>
+    <string name="accent_green">Verde</string>
+    <string name="accent_red">Rojo</string>
+    <string name="accent_blue">Azul</string>
+    <string name="accent_teal">Turquesa</string>
+    <string name="accent_amber">Ámbar</string>
 
     <!-- Permisos iniciales -->
     <string name="permissions_header_hint">Antes de empezar</string>

@@ -159,6 +159,13 @@
     <string name="settings_language_title">Langue</string>
     <string name="settings_language_subtitle">Choisissez la langue de l\'application. L\'espagnol est la langue par défaut.</string>
     <string name="settings_language_default">Par défaut</string>
+    <string name="settings_accent_title">Couleur de l\'app</string>
+    <string name="settings_accent_subtitle">Choisissez la couleur principale. Le vert est la couleur par défaut.</string>
+    <string name="accent_green">Vert</string>
+    <string name="accent_red">Rouge</string>
+    <string name="accent_blue">Bleu</string>
+    <string name="accent_teal">Turquoise</string>
+    <string name="accent_amber">Ambre</string>
 
     <string name="permissions_header_hint">Avant de commencer</string>
     <string name="permissions_title">Autorisations de l\'application</string>

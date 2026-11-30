@@ -59,7 +59,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.hhuezo.pdfconverter.R
-import com.hhuezo.pdfconverter.ui.theme.Primary
+import com.hhuezo.pdfconverter.ui.theme.BrandColors
 import kotlin.math.roundToInt
 
 /** Fondo del modal: gris suave para que el pad blanco resalte. */
@@ -151,7 +151,7 @@ fun SignaturePadSheet(
                 ) {
                     Text(
                         text = stringResource(R.string.sign_clear),
-                        color = Primary,
+                        color = BrandColors.primary,
                         fontWeight = FontWeight.Medium,
                     )
                 }
@@ -178,7 +178,7 @@ fun SignaturePadSheet(
                             .background(color)
                             .border(
                                 width = if (selected) 3.dp else 1.dp,
-                                color = if (selected) Primary else MaterialTheme.colorScheme.outlineVariant,
+                                color = if (selected) BrandColors.primary else MaterialTheme.colorScheme.outlineVariant,
                                 shape = CircleShape,
                             )
                             .clickable {
@@ -212,9 +212,9 @@ fun SignaturePadSheet(
                 valueRange = MinStrokeDp..MaxStrokeDp,
                 modifier = Modifier.fillMaxWidth(),
                 colors = SliderDefaults.colors(
-                    thumbColor = Primary,
-                    activeTrackColor = Primary,
-                    inactiveTrackColor = Primary.copy(alpha = 0.2f),
+                    thumbColor = BrandColors.primary,
+                    activeTrackColor = BrandColors.primary,
+                    inactiveTrackColor = BrandColors.primary.copy(alpha = 0.2f),
                 ),
             )
 
@@ -319,7 +319,7 @@ fun SignaturePadSheet(
                     enabled = strokes.isNotEmpty() || currentPoints.size > 1,
                     modifier = Modifier.weight(1f),
                     shape = RoundedCornerShape(12.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = Primary),
+                    colors = ButtonDefaults.buttonColors(containerColor = BrandColors.primary),
                 ) {
                     Text(stringResource(R.string.sign_save_signature))
                 }

@@ -159,6 +159,13 @@
     <string name="settings_language_title">Sprache</string>
     <string name="settings_language_subtitle">Wähle die App-Sprache. Spanisch ist die Standardeinstellung.</string>
     <string name="settings_language_default">Standard</string>
+    <string name="settings_accent_title">App-Farbe</string>
+    <string name="settings_accent_subtitle">Wähle die Hauptfarbe. Grün ist die Standardeinstellung.</string>
+    <string name="accent_green">Grün</string>
+    <string name="accent_red">Rot</string>
+    <string name="accent_blue">Blau</string>
+    <string name="accent_teal">Türkis</string>
+    <string name="accent_amber">Bernstein</string>
 
     <string name="permissions_header_hint">Bevor du beginnst</string>
     <string name="permissions_title">App-Berechtigungen</string>

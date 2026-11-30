@@ -109,8 +109,7 @@ import com.hhuezo.pdfconverter.ui.theme.StudioBackground
 import com.hhuezo.pdfconverter.ui.theme.androsTopAppBarColors
 import com.hhuezo.pdfconverter.ui.theme.iosGlass
 import com.hhuezo.pdfconverter.ui.theme.navigationBarInsetPadding
-import com.hhuezo.pdfconverter.ui.theme.Primary
-import com.hhuezo.pdfconverter.ui.theme.PrimaryContainer
+import com.hhuezo.pdfconverter.ui.theme.BrandColors
 import com.hhuezo.pdfconverter.util.PdfFileSaver
 import com.hhuezo.pdfconverter.util.PdfSaveOutcome
 import com.hhuezo.pdfconverter.util.queryPdfInfo
@@ -534,7 +533,7 @@ fun PdfSignScreen(
                                         .weight(1f)
                                         .height(52.dp),
                                     shape = RoundedCornerShape(12.dp),
-                                    colors = ButtonDefaults.buttonColors(containerColor = Primary),
+                                    colors = ButtonDefaults.buttonColors(containerColor = BrandColors.primary),
                                 ) {
                                     Icon(Icons.Outlined.Save, contentDescription = null)
                                     Spacer(modifier = Modifier.width(8.dp))
@@ -561,7 +560,7 @@ fun PdfSignScreen(
                                     .height(52.dp),
                                 shape = RoundedCornerShape(12.dp),
                                 colors = ButtonDefaults.buttonColors(
-                                    containerColor = PrimaryContainer,
+                                    containerColor = BrandColors.primaryContainer,
                                     contentColor = Color.White,
                                 ),
                             ) {
@@ -583,7 +582,7 @@ fun PdfSignScreen(
                                 .padding(16.dp)
                                 .height(56.dp),
                             shape = RoundedCornerShape(12.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = Primary),
+                            colors = ButtonDefaults.buttonColors(containerColor = BrandColors.primary),
                         ) {
                             if (exportState == SignExportState.Processing) {
                                 CircularProgressIndicator(
@@ -630,7 +629,7 @@ fun PdfSignScreen(
                         .padding(innerPadding),
                     contentAlignment = Alignment.Center,
                 ) {
-                    CircularProgressIndicator(color = Primary)
+                    CircularProgressIndicator(color = BrandColors.primary)
                 }
             }
 
@@ -1014,7 +1013,7 @@ private fun ToolButton(
     Column(
         modifier = Modifier
             .clip(RoundedCornerShape(14.dp))
-            .background(if (selected) PrimaryContainer else Color.Transparent)
+            .background(if (selected) BrandColors.primaryContainer else Color.Transparent)
             .clickable(enabled = enabled, onClick = onClick)
             .padding(horizontal = 6.dp, vertical = 6.dp)
             .widthIn(min = 58.dp),
@@ -1097,7 +1096,7 @@ private fun SignPageItem(
                         .align(Alignment.Center)
                         .size(28.dp),
                     strokeWidth = 2.dp,
-                    color = Primary,
+                    color = BrandColors.primary,
                 )
             }
 
@@ -1119,7 +1118,7 @@ private fun SignPageItem(
                         )
                         .border(
                             width = if (selected) 2.dp else 0.dp,
-                            color = if (selected) Primary else Color.Transparent,
+                            color = if (selected) BrandColors.primary else Color.Transparent,
                             shape = RoundedCornerShape(4.dp),
                         )
                         .pointerInput(overlay.id, pageWidthPx, pageHeightPx, viewScale) {
@@ -1153,7 +1152,7 @@ private fun SignPageItem(
                                 .align(Alignment.TopEnd)
                                 .offset(x = 8.dp, y = (-8).dp)
                                 .size(28.dp)
-                                .background(Primary, CircleShape),
+                                .background(BrandColors.primary, CircleShape),
                         ) {
                             Icon(
                                 imageVector = Icons.Outlined.Close,
@@ -1168,7 +1167,7 @@ private fun SignPageItem(
                                 .align(Alignment.CenterEnd)
                                 .offset(x = 10.dp)
                                 .size(width = 22.dp, height = 32.dp)
-                                .background(Primary, RoundedCornerShape(999.dp))
+                                .background(BrandColors.primary, RoundedCornerShape(999.dp))
                                 .border(2.dp, Color.White, RoundedCornerShape(999.dp))
                                 .pointerInput(overlay.id, pageWidthPx, viewScale) {
                                     awaitOverlayDrag(
@@ -1190,7 +1189,7 @@ private fun SignPageItem(
                                 .align(Alignment.BottomCenter)
                                 .offset(y = 10.dp)
                                 .size(width = 32.dp, height = 22.dp)
-                                .background(Primary, RoundedCornerShape(999.dp))
+                                .background(BrandColors.primary, RoundedCornerShape(999.dp))
                                 .border(2.dp, Color.White, RoundedCornerShape(999.dp))
                                 .pointerInput(overlay.id, pageHeightPx, viewScale) {
                                     awaitOverlayDrag(
@@ -1212,7 +1211,7 @@ private fun SignPageItem(
                                 .align(Alignment.BottomEnd)
                                 .offset(x = 10.dp, y = 10.dp)
                                 .size(30.dp)
-                                .background(Primary, CircleShape)
+                                .background(BrandColors.primary, CircleShape)
                                 .border(2.dp, Color.White, CircleShape)
                                 .pointerInput(overlay.id, pageWidthPx, pageHeightPx, viewScale) {
                                     awaitOverlayDrag(

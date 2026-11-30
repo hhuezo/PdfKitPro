@@ -154,6 +154,13 @@
     <string name="settings_language_title">Taal</string>
     <string name="settings_language_subtitle">Kies de app-taal. Spaans is de standaard.</string>
     <string name="settings_language_default">Standaard</string>
+    <string name="settings_accent_title">App-kleur</string>
+    <string name="settings_accent_subtitle">Kies de hoofdkleur. Groen is de standaard.</string>
+    <string name="accent_green">Groen</string>
+    <string name="accent_red">Rood</string>
+    <string name="accent_blue">Blauw</string>
+    <string name="accent_teal">Turquoise</string>
+    <string name="accent_amber">Amber</string>
     <string name="permissions_header_hint">Voordat je begint</string>
     <string name="permissions_title">App-machtigingen</string>
     <string name="permissions_subtitle">PdfKit Pro heeft deze machtigingen nodig om documenten te scannen en bestanden op je apparaat op te slaan.</string>

@@ -74,8 +74,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.hhuezo.pdfconverter.data.AppAccentColor
 import com.hhuezo.pdfconverter.data.RecentPdf
 import com.hhuezo.pdfconverter.data.RecentPdfsRepository
+import com.hhuezo.pdfconverter.data.ThemePreferencesRepository
 import com.hhuezo.pdfconverter.ui.about.AboutScreen
 import com.hhuezo.pdfconverter.ui.deletepages.PdfDeletePagesScreen
 import com.hhuezo.pdfconverter.ui.reorder.PdfReorderPagesScreen
@@ -88,12 +90,11 @@ import com.hhuezo.pdfconverter.ui.reader.PdfReaderScreen
 import com.hhuezo.pdfconverter.ui.scan.PdfScanScreen
 import com.hhuezo.pdfconverter.ui.settings.SettingsScreen
 import com.hhuezo.pdfconverter.ui.sign.PdfSignScreen
-import com.hhuezo.pdfconverter.ui.theme.navigationBarInsetPadding
 import com.hhuezo.pdfconverter.ui.theme.AndrosTheme
-import com.hhuezo.pdfconverter.ui.theme.Primary
-import com.hhuezo.pdfconverter.ui.theme.PrimaryContainer
+import com.hhuezo.pdfconverter.ui.theme.BrandColors
 import com.hhuezo.pdfconverter.ui.theme.StudioBackground
 import com.hhuezo.pdfconverter.ui.theme.iosGlass
+import com.hhuezo.pdfconverter.ui.theme.navigationBarInsetPadding
 import com.hhuezo.pdfconverter.ui.toimage.PdfToImageScreen
 import com.hhuezo.pdfconverter.ui.toword.PdfToWordScreen
 import com.hhuezo.pdfconverter.ui.tools.QuickToolId
@@ -120,20 +121,21 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.dark(
-                scrim = Primary.toArgb(),
-            ),
-            navigationBarStyle = SystemBarStyle.light(
-                scrim = Color.Transparent.toArgb(),
-                darkScrim = Color.Transparent.toArgb(),
-            ),
-        )
+        applyEdgeToEdge(AppAccentColor.Default.palette.primary.toArgb())
         returnToCaller.value = savedInstanceState?.getBoolean(STATE_RETURN_TO_CALLER)
             ?: isExternalPdfIntent(intent)
         handleIncomingIntent(intent)
         setContent {
-            AndrosTheme {
+            val themeRepository = remember {
+                ThemePreferencesRepository(applicationContext)
+            }
+            val accent by themeRepository.accentColor.collectAsStateWithLifecycle(
+                initialValue = AppAccentColor.Default,
+            )
+            LaunchedEffect(accent) {
+                applyEdgeToEdge(accent.palette.primary.toArgb())
+            }
+            AndrosTheme(accent = accent) {
                 val incomingUri by externalPdfUri.collectAsStateWithLifecycle()
                 val leaveToCaller by returnToCaller.collectAsStateWithLifecycle()
                 AndrosApp(
@@ -147,6 +149,16 @@ class MainActivity : AppCompatActivity() {
                 )
             }
         }
+    }
+
+    private fun applyEdgeToEdge(primaryArgb: Int) {
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(scrim = primaryArgb),
+            navigationBarStyle = SystemBarStyle.light(
+                scrim = Color.Transparent.toArgb(),
+                darkScrim = Color.Transparent.toArgb(),
+            ),
+        )
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -892,7 +904,7 @@ private fun MainTopAppBar(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(Primary),
+            .background(BrandColors.primary),
     ) {
         Row(
             modifier = Modifier
@@ -926,7 +938,7 @@ private fun MainTopAppBar(
                         fontWeight = FontWeight.Black,
                         letterSpacing = 0.6.sp,
                     ),
-                    color = Primary,
+                    color = BrandColors.primary,
                 )
             }
             Box(
@@ -1024,8 +1036,10 @@ private fun BottomBarTab(
     modifier: Modifier = Modifier,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
+    val primary = BrandColors.primary
+    val primaryContainer = BrandColors.primaryContainer
     val labelColor = if (selected) {
-        Primary
+        primary
     } else {
         MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.72f)
     }
@@ -1054,12 +1068,12 @@ private fun BottomBarTab(
                                 elevation = 4.dp,
                                 shape = pillShape,
                                 clip = false,
-                                ambientColor = Primary.copy(alpha = 0.28f),
-                                spotColor = Primary.copy(alpha = 0.28f),
+                                ambientColor = primary.copy(alpha = 0.28f),
+                                spotColor = primary.copy(alpha = 0.28f),
                             )
                             .background(
                                 brush = Brush.linearGradient(
-                                    colors = listOf(Primary, PrimaryContainer),
+                                    colors = listOf(primary, primaryContainer),
                                 ),
                                 shape = pillShape,
                             )

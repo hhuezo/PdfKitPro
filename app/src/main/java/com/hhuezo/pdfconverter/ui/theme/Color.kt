@@ -1,17 +1,83 @@
 package com.hhuezo.pdfconverter.ui.theme
 
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import com.hhuezo.pdfconverter.data.AppAccentColor
 
-// Brand / Primary — Studio crimson (#A30000)
-val Primary = Color(0xFFA30000)
-val PrimaryContainer = Color(0xFF870000)
-val OnPrimary = Color(0xFFFFFFFF)
-val OnPrimaryContainer = Color(0xFFFFF1F0)
-val PrimaryFixed = Color(0xFFFDF1F1)
-val OnPrimaryFixed = Color(0xFF5C0000)
-val PrimaryFixedDim = Color(0xFFF5D0D0)
+/**
+ * Paleta de marca dinámica (cambia con el acento elegido en Ajustes).
+ */
+data class BrandPalette(
+    val primary: Color,
+    val primaryContainer: Color,
+    val onPrimary: Color = Color.White,
+    val onPrimaryContainer: Color,
+    val primaryFixed: Color,
+    val onPrimaryFixed: Color,
+    val primaryFixedDim: Color,
+    val inversePrimary: Color,
+    val heroStart: Color,
+    val heroEnd: Color,
+    val brandTint: Color,
+    val glassTint: Color,
+    val orbSecondary: Color,
+) {
+    val pdfAccent: Color get() = primary
+    val pdfAccentContainer: Color get() = primaryFixed
+}
 
-// Secondary — stone
+val LocalBrandColors = staticCompositionLocalOf {
+    AppAccentColor.Default.palette
+}
+
+/** Acceso Compose a la paleta activa. */
+object BrandColors {
+    val primary: Color
+        @Composable @ReadOnlyComposable get() = LocalBrandColors.current.primary
+    val primaryContainer: Color
+        @Composable @ReadOnlyComposable get() = LocalBrandColors.current.primaryContainer
+    val onPrimary: Color
+        @Composable @ReadOnlyComposable get() = LocalBrandColors.current.onPrimary
+    val onPrimaryContainer: Color
+        @Composable @ReadOnlyComposable get() = LocalBrandColors.current.onPrimaryContainer
+    val primaryFixed: Color
+        @Composable @ReadOnlyComposable get() = LocalBrandColors.current.primaryFixed
+    val pdfAccent: Color
+        @Composable @ReadOnlyComposable get() = LocalBrandColors.current.pdfAccent
+    val pdfAccentContainer: Color
+        @Composable @ReadOnlyComposable get() = LocalBrandColors.current.pdfAccentContainer
+    val heroStart: Color
+        @Composable @ReadOnlyComposable get() = LocalBrandColors.current.heroStart
+    val heroEnd: Color
+        @Composable @ReadOnlyComposable get() = LocalBrandColors.current.heroEnd
+    val brandTint: Color
+        @Composable @ReadOnlyComposable get() = LocalBrandColors.current.brandTint
+}
+
+// Fallback estático = verde (instalación por defecto / previews / status bar inicial)
+private val DefaultBrand = AppAccentColor.Default.palette
+
+@Deprecated("Usa BrandColors.primary o MaterialTheme.colorScheme.primary", ReplaceWith("BrandColors.primary"))
+val Primary = DefaultBrand.primary
+
+@Deprecated("Usa BrandColors.primaryContainer", ReplaceWith("BrandColors.primaryContainer"))
+val PrimaryContainer = DefaultBrand.primaryContainer
+
+val OnPrimary = DefaultBrand.onPrimary
+val OnPrimaryContainer = DefaultBrand.onPrimaryContainer
+val PrimaryFixed = DefaultBrand.primaryFixed
+val OnPrimaryFixed = DefaultBrand.onPrimaryFixed
+val PrimaryFixedDim = DefaultBrand.primaryFixedDim
+val InversePrimary = DefaultBrand.inversePrimary
+val PdfAccent = DefaultBrand.pdfAccent
+val PdfAccentContainer = DefaultBrand.pdfAccentContainer
+val StudioHeroStart = DefaultBrand.heroStart
+val StudioHeroEnd = DefaultBrand.heroEnd
+val BrandTint = DefaultBrand.brandTint
+
+// Secondary — stone (neutros compartidos)
 val Secondary = Color(0xFF57534E)
 val SecondaryContainer = Color(0xFFE7E5E4)
 val OnSecondary = Color(0xFFFFFFFF)
@@ -29,7 +95,7 @@ val TertiaryFixed = Color(0xFFE7E5E4)
 val OnTertiaryFixed = Color(0xFF1C1917)
 val TertiaryFixedDim = Color(0xFFD6D3D1)
 
-// Surface / Background — Studio stone (matches home canvas)
+// Surface / Background
 val Background = Color(0xFFF3F3F6)
 val OnBackground = Color(0xFF1C1917)
 val Surface = Color(0xFFF3F3F6)
@@ -55,15 +121,7 @@ val OnErrorContainer = Color(0xFF93000A)
 // Inverse
 val InverseSurface = Color(0xFF292524)
 val InverseOnSurface = Color(0xFFF5F5F4)
-val InversePrimary = Color(0xFFFFB4AB)
-
-// PDF accent — aligns with brand for file badges
-val PdfAccent = Color(0xFFA30000)
-val PdfAccentContainer = Color(0xFFFDF1F1)
 
 // Studio glass helpers
 val StudioGlass = Color(0xADFFFFFF)
 val StudioGlassBorder = Color(0xD9FFFFFF)
-val StudioHeroStart = Color(0xEBAF0E0E)
-val StudioHeroEnd = Color(0xEB820000)
-val BrandTint = Color(0x14A30000)

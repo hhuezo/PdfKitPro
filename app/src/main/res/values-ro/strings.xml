@@ -154,6 +154,13 @@
     <string name="settings_language_title">Limbă</string>
     <string name="settings_language_subtitle">Alege limba aplicației. Spaniola este limba implicită.</string>
     <string name="settings_language_default">Implicit</string>
+    <string name="settings_accent_title">Culoarea aplicației</string>
+    <string name="settings_accent_subtitle">Alege culoarea principală. Verdele este culoarea implicită.</string>
+    <string name="accent_green">Verde</string>
+    <string name="accent_red">Roșu</string>
+    <string name="accent_blue">Albastru</string>
+    <string name="accent_teal">Turcoaz</string>
+    <string name="accent_amber">Chihlimbar</string>
     <string name="permissions_header_hint">Înainte de a începe</string>
     <string name="permissions_title">Permisiuni aplicație</string>
     <string name="permissions_subtitle">PdfKit Pro are nevoie de aceste permisiuni pentru a scana documente și a salva fișiere pe dispozitiv.</string>

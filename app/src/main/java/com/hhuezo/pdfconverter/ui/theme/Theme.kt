@@ -7,13 +7,16 @@ import androidx.compose.material3.TopAppBarColors
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import com.hhuezo.pdfconverter.data.AppAccentColor
 
-private val LightColorScheme = lightColorScheme(
-    primary = Primary,
-    onPrimary = OnPrimary,
-    primaryContainer = PrimaryContainer,
-    onPrimaryContainer = OnPrimaryContainer,
+private fun brandColorScheme(brand: BrandPalette) = lightColorScheme(
+    primary = brand.primary,
+    onPrimary = brand.onPrimary,
+    primaryContainer = brand.primaryContainer,
+    onPrimaryContainer = brand.onPrimaryContainer,
     secondary = Secondary,
     onSecondary = OnSecondary,
     secondaryContainer = SecondaryContainer,
@@ -43,16 +46,23 @@ private val LightColorScheme = lightColorScheme(
     onErrorContainer = OnErrorContainer,
     inverseSurface = InverseSurface,
     inverseOnSurface = InverseOnSurface,
-    inversePrimary = InversePrimary,
+    inversePrimary = brand.inversePrimary,
 )
 
 @Composable
-fun AndrosTheme(content: @Composable () -> Unit) {
-    MaterialTheme(
-        colorScheme = LightColorScheme,
-        typography = Typography,
-        content = content
-    )
+fun AndrosTheme(
+    accent: AppAccentColor = AppAccentColor.Default,
+    content: @Composable () -> Unit,
+) {
+    val brand = remember(accent) { accent.palette }
+    val colorScheme = remember(brand) { brandColorScheme(brand) }
+    CompositionLocalProvider(LocalBrandColors provides brand) {
+        MaterialTheme(
+            colorScheme = colorScheme,
+            typography = Typography,
+            content = content,
+        )
+    }
 }
 
 /** Alias for compatibility with generated previews / older references. */
@@ -73,7 +83,6 @@ fun androsTopAppBarColors(): TopAppBarColors =
         scrolledContainerColor = MaterialTheme.colorScheme.primary,
     )
 
-/** Alias — same red primary app bar used across the app. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun studioTopAppBarColors(): TopAppBarColors = androsTopAppBarColors()

@@ -88,8 +88,7 @@ import com.hhuezo.pdfconverter.ui.theme.StudioBackground
 import com.hhuezo.pdfconverter.ui.theme.androsTopAppBarColors
 import com.hhuezo.pdfconverter.ui.theme.iosGlass
 import com.hhuezo.pdfconverter.ui.theme.navigationBarInsetPadding
-import com.hhuezo.pdfconverter.ui.theme.PdfAccent
-import com.hhuezo.pdfconverter.ui.theme.PdfAccentContainer
+import com.hhuezo.pdfconverter.ui.theme.BrandColors
 import com.hhuezo.pdfconverter.ui.theme.SecondaryContainer
 import com.hhuezo.pdfconverter.ui.theme.SecondaryFixed
 import com.hhuezo.pdfconverter.util.ImageGallerySaver
@@ -560,20 +559,20 @@ private fun FilePreviewCard(name: String, meta: String) {
                 .width(64.dp)
                 .height(80.dp)
                 .clip(RoundedCornerShape(8.dp))
-                .background(PdfAccentContainer),
+                .background(BrandColors.pdfAccentContainer),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
                 imageVector = Icons.Filled.Description,
                 contentDescription = null,
-                tint = PdfAccent,
+                tint = BrandColors.pdfAccent,
                 modifier = Modifier.size(32.dp),
             )
             Box(
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
                     .background(
-                        color = PdfAccent,
+                        color = BrandColors.pdfAccent,
                         shape = RoundedCornerShape(topStart = 4.dp),
                     )
                     .padding(horizontal = 4.dp, vertical = 2.dp),

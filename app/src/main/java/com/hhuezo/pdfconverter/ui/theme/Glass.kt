@@ -37,13 +37,16 @@ val IosGlassBarFill: Brush
         ),
     )
 
-val IosGlassTintedFill: Brush
-    get() = Brush.verticalGradient(
+@Composable
+fun iosGlassTintedFill(): Brush {
+    val tint = LocalBrandColors.current.glassTint
+    return Brush.verticalGradient(
         colors = listOf(
             Color.White.copy(alpha = 0.72f),
-            Color(0xFFFFF8F8).copy(alpha = 0.48f),
+            tint.copy(alpha = 0.48f),
         ),
     )
+}
 
 val IosGlassBorder = Color.White.copy(alpha = 0.55f)
 val IosGlassHighlight = Color.White.copy(alpha = 0.7f)
@@ -53,6 +56,7 @@ val IosGlassShadow = Color.Black.copy(alpha = 0.07f)
  * iOS-style glass material: soft shadow, frost gradient, hairline border
  * and a specular top highlight (UIVisualEffectView feel).
  */
+@Composable
 fun Modifier.iosGlass(
     shape: Shape = RectangleShape,
     elevation: Dp = 8.dp,
@@ -61,7 +65,7 @@ fun Modifier.iosGlass(
 ): Modifier {
     val fill = when {
         bar -> IosGlassBarFill
-        tinted -> IosGlassTintedFill
+        tinted -> iosGlassTintedFill()
         else -> IosGlassFill
     }
     return this
@@ -138,6 +142,7 @@ fun StudioBackground(
     modifier: Modifier = Modifier,
     content: @Composable BoxScope.() -> Unit,
 ) {
+    val brand = LocalBrandColors.current
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -150,7 +155,7 @@ fun StudioBackground(
                 .background(
                     Brush.radialGradient(
                         colors = listOf(
-                            Primary.copy(alpha = 0.12f),
+                            brand.primary.copy(alpha = 0.12f),
                             Color.Transparent,
                         ),
                     ),
@@ -163,7 +168,7 @@ fun StudioBackground(
                 .background(
                     Brush.radialGradient(
                         colors = listOf(
-                            Color(0xFFDC2626).copy(alpha = 0.08f),
+                            brand.orbSecondary.copy(alpha = 0.08f),
                             Color.Transparent,
                         ),
                     ),
@@ -176,7 +181,7 @@ fun StudioBackground(
                 .background(
                     Brush.radialGradient(
                         colors = listOf(
-                            Primary.copy(alpha = 0.10f),
+                            brand.primary.copy(alpha = 0.10f),
                             Color.Transparent,
                         ),
                     ),
